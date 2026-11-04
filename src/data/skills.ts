@@ -19,7 +19,6 @@ export const skills: TechItem[] = [
   { name: 'Vite', color: '#646CFF', bgColor: 'rgba(100,108,255,0.08)', borderColor: 'rgba(100,108,255,0.3)', category: 'tools', level: 'intermediate', icon: 'vite' },
 
   // Backend
-  { name: 'ASP.NET Core', color: '#512BD4', bgColor: 'rgba(81,43,212,0.08)', borderColor: 'rgba(81,43,212,0.3)', category: 'backend', level: 'intermediate', icon: 'dotnet' },
   { name: 'Node.js', color: '#8CC84B', bgColor: 'rgba(140,200,75,0.08)', borderColor: 'rgba(140,200,75,0.3)', category: 'backend', level: 'intermediate', icon: 'nodejs' },
 
   // Languages

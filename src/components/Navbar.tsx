@@ -102,7 +102,7 @@ export function Navbar() {
                 {active === key && (
                   <motion.span
                     layoutId="nav-indicator"
-                    className="absolute inset-0 z-0 rounded-full bg-[#62E6D2]/10 border border-[#62E6D2]/20"
+                    className="absolute inset-0 z-0 rounded-full bg-[#62E6D2]/10 border border-[#62E{6D2]/20"
                     transition={{ type: 'spring', stiffness: 400, damping: 35 }}
                   />
                 )}
