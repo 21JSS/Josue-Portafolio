@@ -17,10 +17,17 @@ i18n
     },
   });
 
+function updateDocument(language: string) {
+  document.documentElement.lang = language;
+  document.title = `${i18n.t('hero.name')} — ${i18n.t('hero.role')}`;
+}
+
+updateDocument(i18n.language);
+
 // Persist language preference
 i18n.on('languageChanged', (lng) => {
   localStorage.setItem('joss-lang', lng);
-  document.documentElement.lang = lng;
+  updateDocument(lng);
 });
 
 export default i18n;

@@ -1,30 +1,26 @@
 import { useTranslation } from 'react-i18next';
-import { SectionHeading } from '../components/SectionHeading';
 import { ProjectCard } from '../components/ProjectCard';
 import { projects } from '../data/projects';
+import { ArrowUpRight } from 'lucide-react';
+import { socialLinks } from '../data/socialLinks';
+
+const github = socialLinks.find(link => link.id === 'github');
 
 export function Projects() {
   const { t } = useTranslation();
-
   return (
-    <section id="projects" className="section" aria-labelledby="projects-heading">
-      <div className="section-container">
-        <SectionHeading
-          titleKey="projects.title"
-          subtitleKey="projects.subtitle"
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-6">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} />
-          ))}
-        </div>
-
-        <p className="mt-8 text-xs text-[#718591] text-center">
-          {t('projects.noRepo')} — {' '}
-          <span className="text-[#A2B4BE]">Proyectos adicionales disponibles en GitHub</span>
-        </p>
+    <section id="projects" className="shell block-section" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">{t('projects.title')}<span>.</span></h2>
+      <div className="work-grid">
+        {projects.filter(project => project.featured).map((project, index) => (
+          <ProjectCard key={project.id} project={project} index={index}/>
+        ))}
       </div>
+      {github?.url && (
+        <a className="action all-projects" href={github.url + '?tab=repositories'} target="_blank" rel="noreferrer">
+          {t('projects.all')}<ArrowUpRight size={17}/>
+        </a>
+      )}
     </section>
   );
 }

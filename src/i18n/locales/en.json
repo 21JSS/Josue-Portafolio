@@ -5,58 +5,77 @@
     "skills": "Skills",
     "experience": "Experience",
     "contact": "Contact",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "projects": "Projects",
+    "label": "Main navigation"
   },
   "hero": {
     "available": "Available for projects",
-    "role": "Full Stack Developer",
-    "greeting": "Hi, I'm",
-    "name": "Josué",
-    "tagline": "I build digital solutions that make a difference",
-    "description": "Computer Systems Engineer passionate about modern web development. I create scalable applications, intuitive interfaces and high-impact digital experiences.",
-    "cta_experience": "View experience",
-    "cta_about": "About me",
-    "scroll": "Scroll to explore",
-    "photoAlt": "Portrait of Josué wearing a blue suit"
+    "role": "Developer",
+    "name": "Josué Reséndiz",
+    "degree": "Computer Systems Engineer",
+    "photoAlt": "Portrait of Josué Reséndiz",
+    "intro": "I build web and mobile apps with React, .NET and Kotlin. I also create interactive experiences with Three.js and Unity.",
+    "work": "View projects"
   },
   "projects": {
-    "title": "Projects",
-    "subtitle": "Selected work",
-    "demo": "Live demo",
+    "title": "Selected projects",
+    "all": "View all on GitHub",
     "code": "View code",
-    "noDemo": "Demo not available",
-    "noRepo": "Private repository",
     "items": {
+      "economize": {
+        "title": "Economize",
+        "screens": ["Point of sale with one item in the cart", "Business setup, template and currency selection"],
+        "description": "I built an Android point of sale app that lets small businesses record sales, browse their catalog and close the register offline.",
+        "problem": "Changing the cost of an item should leave the profit on previous sales intact. Each sale stores the prices and costs at checkout.",
+        "features": ["A cart that persists across screens", "Cash balance and sales history", "CSV exports and local JSON backups"]
+      },
       "inventory": {
-        "title": "Equipment Inventory System",
-        "description": "Web system developed during professional residency at MyCard to manage and control the company's technology equipment inventory.",
-        "problem": "The company needed to digitalize and centralize control of its technology assets to improve traceability and reduce losses.",
-        "features": "Equipment registration, area assignment, reports, movement history, admin panel"
+        "title": "MyCard Inventory",
+        "screens": ["Inventory dashboard with sample devices", "MyCard inventory sign-in screen"],
+        "description": "The public version of my inventory system for MyCard lets staff identify devices by QR code and see who recorded each change.",
+        "problem": "The team needed a way to look up a physical device and see its history without searching through records by hand.",
+        "features": ["QR label generation and camera scanning", "Search and status filters", "Role-based permissions and an audit log"]
+      },
+      "masterphone": {
+        "title": "Masterphone",
+        "screens": ["Smartphone catalog with sample prices", "Shopping cart with a sample order"],
+        "description": "I built a smartphone store with a catalog, shopping cart and order management. An admin panel lets staff update product listings.",
+        "problem": "The storefront and admin panel share a catalog. At checkout, the server calculates the total and saves every item on the order.",
+        "features": ["Smartphone catalog and pricing", "A cart for each account", "Product creation and editing"]
+      },
+      "launch": {
+        "title": "Aurora / Artemis",
+        "screens": ["Capsule descent with parachutes deployed", "Splashdown and mission log", "Capsule after splashdown"],
+        "description": "I built a Unity simulator where you prepare a rocket for launch and guide the capsule back to the ocean.",
+        "problem": "The controls change with each phase of flight. The simulation coordinates module separation, reentry and parachute deployment based on flight conditions.",
+        "features": ["Vehicle and fuel configuration", "Live altitude and speed", "Manual or automatic descent and a mission log"]
       },
       "imageRecognition": {
         "title": "Image Recognition with ML",
-        "description": "Machine learning application for image classification and recognition using convolutional neural networks.",
+        "description": "I built an application that classifies images with convolutional neural networks and measures model accuracy.",
         "problem": "Explore AI's potential applied to computer vision to solve visual classification problems.",
-        "features": "Real-time classification, custom training, image upload interface, accuracy metrics"
-      },
-      "configurable": {
-        "title": "Project to be defined",
-        "description": "This space is reserved for an additional project. Customize the content in src/data/projects.ts.",
-        "problem": "Configurable space for your next featured project.",
-        "features": "Features to be defined"
+        "features": ["Real-time classification", "Custom training", "Image uploads", "Accuracy metrics"]
       }
-    }
+    },
+    "details": "View details",
+    "open": "View screenshots of {{title}}",
+    "zoom": "Zoom in",
+    "fit": "Fit image to viewer",
+    "previous": "Previous screenshot",
+    "next": "Next screenshot",
+    "close": "Close gallery",
+    "challenge": "The challenge",
+    "functions": "Features"
   },
   "about": {
     "title": "About",
     "subtitle": "Professional profile",
-    "description": "I'm a Computer Systems Engineer focused on Full Stack software development. I'm passionate about building digital products that combine solid engineering with exceptional user experience.",
+    "description": "I’m Josué, a computer systems engineer. At MyCard, I built an application to track equipment locations and review the movement history of each device.",
     "focus": "My professional focus",
-    "focusText": "I specialize in building modern web applications using React on the frontend and ASP.NET Core or Node.js on the backend. I enjoy solving complex problems and transforming ideas into functional solutions.",
+    "focusText": "I work with React and TypeScript on the frontend, ASP.NET Core or Node.js on the server, and SQL Server for data storage. My personal projects explore neural networks and interactive scenes with Three.js.",
     "interests": "Technical interests",
     "interestsList": [
-      "Full Stack Development",
+      "Web development",
       "Software Architecture",
       "Applied Artificial Intelligence",
       "3D Web Experiences",
@@ -65,7 +84,7 @@
     "education": "Education",
     "educationText": "Computer Systems Engineering Degree",
     "objective": "Professional objective",
-    "objectiveText": "Continue growing as a Full Stack developer, contribute to high-impact projects and eventually specialize in scalable software architectures and advanced web experiences."
+    "objectiveText": "Continue growing as a developer, contribute to high-impact projects and eventually specialize in scalable software architectures and advanced web experiences."
   },
   "skills": {
     "title": "Skills",
@@ -75,8 +94,10 @@
       "backend": "Backend",
       "database": "Databases",
       "language": "Languages",
-      "tools": "Tools"
+      "tools": "Tools",
+      "all": "All"
     },
+    "usedAt": "Used at {{organization}}",
     "levels": {
       "learning": "Learning",
       "intermediate": "Intermediate",
@@ -108,7 +129,8 @@
           "Thesis project focused on software development"
         ]
       }
-    }
+    },
+    "details": "View activities"
   },
   "lab": {
     "title": "Lab",
@@ -129,34 +151,20 @@
   "contact": {
     "title": "Contact",
     "subtitle": "Have a project in mind?",
-    "description": "I'm available to collaborate on freelance projects, job opportunities or simply chat about technology.",
-    "form": {
-      "name": "Name",
-      "namePlaceholder": "Your name",
-      "email": "Email",
-      "emailPlaceholder": "your@email.com",
-      "message": "Message",
-      "messagePlaceholder": "Tell me about your project...",
-      "submit": "Send message",
-      "sending": "Sending...",
-      "successTitle": "Message received!",
-      "successText": "Thanks for reaching out. I'll get back to you as soon as possible.",
-      "errorTitle": "Send error",
-      "errorText": "There was a problem sending the message. Please try again or contact me directly by email.",
-      "pendingNote": "The contact form is pending connection to a sending service.",
-      "nameRequired": "Name is required",
-      "emailRequired": "Email is required",
-      "emailInvalid": "Please enter a valid email",
-      "messageRequired": "Message is required",
-      "messageMin": "Message must be at least 10 characters"
-    },
+    "description": "I’m available for freelance projects and job opportunities. Tell me what you have in mind.",
     "orContact": "Or contact me directly",
     "downloadCv": "Download CV",
-    "cvNotAvailable": "CV coming soon"
+    "cvNotAvailable": "CV coming soon",
+    "headline": "Let’s talk",
+    "copy": "Copy email address",
+    "copied": "Email address copied",
+    "manual": "Select the address to copy it manually.",
+    "viewCv": "View résumé"
   },
   "footer": {
     "rights": "All rights reserved",
-    "madeWith": "Made with React, TypeScript and Tailwind CSS"
+    "madeWith": "Made with React, TypeScript and Tailwind CSS",
+    "top": "Back to top"
   },
   "a11y": {
     "skipToContent": "Skip to content",

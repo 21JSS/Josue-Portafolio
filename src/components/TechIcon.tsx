@@ -1,6 +1,4 @@
-import { useState } from 'react';
 import type { TechItem } from '../data/skills';
-import { useTranslation } from 'react-i18next';
 
 // Inline SVG paths for tech icons (recognizable brand icons)
 const TECH_SVGS: Record<string, string> = {
@@ -11,7 +9,7 @@ const TECH_SVGS: Record<string, string> = {
   css3: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 520"><path fill="#0c73b8" d="M41 460L0 0h451l-41 460-185 52"/><path fill="#30a9dc" d="M226 472l149-41 35-394H226"/><path fill="#ecedee" d="M226 208H94l5 57h127zm0-114H84l5 56h137zm0 261l-124-33 7 60 117 32z"/><path fill="#fff" d="M226 265h69l-7 73-62 17v59l115-32 26-288H226v56h80l-6 58h-74z"/></svg>`,
   tailwind: `<svg fill="none" viewBox="0 0 54 33"><path fill="#38bdf8" fill-rule="evenodd" d="M27 0c-7.2 0-11.7 3.6-13.5 10.8 2.7-3.6 5.85-4.95 9.45-4.05 2.054.513 3.522 2.004 5.147 3.653C30.744 13.09 33.808 16.2 40.5 16.2c7.2 0 11.7-3.6 13.5-10.8-2.7 3.6-5.85 4.95-9.45 4.05-2.054-.513-3.522-2.004-5.147-3.653C36.756 3.11 33.692 0 27 0zM13.5 16.2C6.3 16.2 1.8 19.8 0 27c2.7-3.6 5.85-4.95 9.45-4.05 2.054.514 3.522 2.004 5.147 3.653C17.244 29.29 20.308 32.4 27 32.4c7.2 0 11.7-3.6 13.5-10.8-2.7 3.6-5.85 4.95-9.45 4.05-2.054-.513-3.522-2.004-5.147-3.653C23.256 19.31 20.192 16.2 13.5 16.2z" clip-rule="evenodd"/></svg>`,
   vite: `<svg fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z"/></svg>`,
-  dotnet: `<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9"/><path d="M7 12h10M12 7v10" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  dotnet: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="4" fill="#6044cf"/><text x="12" y="15" font-size="9" text-anchor="middle" fill="white">.NET</text></svg>`,
   nodejs: `<svg viewBox="0 0 256 292" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nodejs-a" x1="68.188%" x2="27.823%" y1="17.487%" y2="89.755%"><stop stop-color="#41873f"/><stop offset="1" stop-color="#3fae2a"/></linearGradient><linearGradient id="nodejs-b" x1="43.277%" x2="159.245%" y1="55.169%" y2="-18.306%"><stop offset=".1376" stop-color="#41873f"/><stop offset="1" stop-color="#6cc04a"/></linearGradient></defs><path fill="url(#nodejs-a)" d="M134.923 1.832a13.85 13.85 0 0 0-13.846 0L6.787 67.801A13.8 13.8 0 0 0 0 79.745v132.208c0 4.887 2.715 9.502 6.787 11.945l114.29 65.968a13.85 13.85 0 0 0 13.846 0l114.29-65.968a13.8 13.8 0 0 0 6.787-11.945V79.745c0-4.886-2.715-9.501-6.787-11.944z"/><path fill="url(#nodejs-b)" d="m130 1 126 74v140l-126 73z"/><path fill="#fff" d="m128 69 49 28v98l-49 28-49-28V97zm0 18-33 19v76l33 19 33-19v-76z"/></svg>`,
   csharp: `<svg preserveAspectRatio="xMidYMid" viewBox="0 -1.43 255.58 290.11"><path fill="#a179dc" d="M255.57 84.45c0-4.83-1.04-9.1-3.13-12.76a24.4 24.4 0 0 0-9.24-9C209.17 43.05 175.1 23.5 141.1 3.86c-9.17-5.3-18.06-5.1-27.16.27-13.54 7.98-81.35 46.83-101.55 58.53C4.06 67.5.02 74.87 0 84.44v118.37c0 4.72 1 8.9 2.99 12.51 2.05 3.72 5.17 6.82 9.38 9.26 20.21 11.7 88.02 50.55 101.56 58.53 9.11 5.38 18 5.57 27.17.27 34.02-19.64 68.08-39.2 102.1-58.81a24.33 24.33 0 0 0 9.4-9.25c1.99-3.61 2.98-7.8 2.98-12.52z"/><path fill="#280068" d="M128.18 143.24 2.98 215.33c2.06 3.7 5.18 6.8 9.4 9.25 20.2 11.7 88.01 50.55 101.55 58.53 9.11 5.38 18 5.57 27.17.27 34.02-19.64 68.08-39.2 102.1-58.81a24.33 24.33 0 0 0 9.4-9.25z"/><path fill="#390091" d="M255.57 84.45c0-4.83-1.04-9.1-3.13-12.76l-124.26 71.55 124.41 72.07c2-3.6 2.99-7.79 3-12.51z"/><g fill="#fff"><path d="M201.9 116.3v13.47h13.47v-13.48h6.73v13.48h13.48v6.73H222.1v13.48h13.48v6.74H222.1v13.47h-6.73V156.7h-13.48v13.48h-6.73V156.7h-13.48v-6.73h13.47V136.5h-13.47v-6.74h13.47v-13.48zm13.47 20.2h-13.48v13.48h13.48z"/><path d="M128.46 48.63a94.96 94.96 0 0 1 82.26 47.45l-.16-.27-41.35 23.8A47.28 47.28 0 0 0 129 96.33h-.54a47.3 47.3 0 0 0-47.3 47.3 47.08 47.08 0 0 0 6.23 23.47 47.28 47.28 0 0 0 82.29-.27l-.2.35 41.29 23.91a94.97 94.97 0 0 1-81.25 47.54h-1.06a94.96 94.96 0 0 1-95-95 95 95 0 0 1 95-95z"/></g></svg>`,
   python: `<svg fill="none" viewBox="16 16 32 32"><path fill="url(#python-a)" d="M31.885 16c-8.124 0-7.617 3.523-7.617 3.523l.01 3.65h7.752v1.095H21.197S16 23.678 16 31.876c0 8.196 4.537 7.906 4.537 7.906h2.708v-3.804s-.146-4.537 4.465-4.537h7.688s4.32.07 4.32-4.175v-7.019S40.374 16 31.885 16zM27.61 18.454a1.394 1.394 0 1 1 0 2.79 1.393 1.393 0 0 1-1.395-1.395c0-.771.624-1.395 1.395-1.395z"/><path fill="url(#python-b)" d="M32.115 47.833c8.124 0 7.617-3.523 7.617-3.523l-.01-3.65H31.97v-1.095h10.832S48 40.155 48 31.958c0-8.197-4.537-7.906-4.537-7.906h-2.708v3.803s.146 4.537-4.465 4.537h-7.688s-4.32-.07-4.32 4.175v7.019s-.656 4.247 7.833 4.247zm4.275-2.454a1.393 1.393 0 0 1-1.395-1.395 1.394 1.394 0 1 1 1.395 1.395z"/><defs><linearGradient id="python-a" x1="19.075" x2="34.898" y1="18.782" y2="34.658" gradientUnits="userSpaceOnUse"><stop stop-color="#387eb8"/><stop offset="1" stop-color="#366994"/></linearGradient><linearGradient id="python-b" x1="28.809" x2="45.803" y1="28.882" y2="45.163" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe052"/><stop offset="1" stop-color="#ffc331"/></linearGradient></defs></svg>`,
@@ -20,60 +18,11 @@ const TECH_SVGS: Record<string, string> = {
   threejs: `<svg viewBox="0 0 24 24"><path fill="#fff" d="M.38 0a.268.268 0 0 0-.256.332l2.894 11.716a.268.268 0 0 0 .01.04l2.89 11.708a.268.268 0 0 0 .447.128L23.802 7.15a.268.268 0 0 0-.112-.45l-5.784-1.667a.268.268 0 0 0-.123-.035L6.38 1.715a.268.268 0 0 0-.144-.04L.456.01A.268.268 0 0 0 .38 0zm.374.654L5.71 2.08 1.99 5.664zM6.61 2.34l4.864 1.4-3.65 3.515zm-.522.12l1.217 4.926-4.877-1.4zm6.28 1.538l4.878 1.404-3.662 3.53zm-.52.13l1.208 4.9-4.853-1.392zm6.3 1.534l4.947 1.424-3.715 3.574zm-.524.12l1.215 4.926-4.876-1.398zm-15.432.696l4.964 1.424-3.726 3.586zM8.047 8.15l4.877 1.4-3.66 3.527zm-.518.137l1.236 5.017-4.963-1.432zm6.274 1.535l4.965 1.425-3.73 3.586zm-.52.127l1.235 5.012-4.958-1.43zm-9.63 2.438l4.873 1.406-3.656 3.523zm5.854 1.687l4.863 1.403-3.648 3.51zm-.54.04l1.214 4.927-4.875-1.4zm-3.896 4.02l5.037 1.442-3.782 3.638z"/></svg>`,
 };
 
-interface TechIconProps extends TechItem {
-  size?: 'sm' | 'md' | 'lg';
-  showLabel?: boolean;
-}
-
-export function TechIcon({ name, icon, color, bgColor, borderColor, level, size = 'md', showLabel = false }: TechIconProps) {
-  const { t } = useTranslation();
-  const [hovered, setHovered] = useState(false);
-
-  const sizeClass = size === 'sm' ? 'w-10 h-10' : size === 'md' ? 'w-12 h-12' : 'w-14 h-14';
-  const iconSize = size === 'sm' ? 18 : size === 'md' ? 22 : 26;
-
-  const svgContent = TECH_SVGS[icon] || TECH_SVGS['sql'];
-
+export function TechIcon({ icon, color, bgColor, borderColor }: TechItem) {
   return (
-    <div className="flex flex-col items-center gap-2 group relative">
-      <div
-        className={`relative flex items-center justify-center rounded-full border ${sizeClass} transition-all duration-200 cursor-default`}
-        style={{
-          backgroundColor: hovered ? bgColor : 'rgba(255,255,255,0.04)',
-          borderColor: hovered ? borderColor : 'rgba(255,255,255,0.1)',
-          boxShadow: hovered ? `0 0 20px ${bgColor}` : 'none',
-          transform: hovered ? 'scale(1.06)' : 'scale(1)',
-          color: hovered ? color : '#A2B4BE',
-        }}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        role="img"
-        aria-label={`${name} — ${t(`skills.levels.${level}`)}`}
-      >
-        <div
-          className="shrink-0 [&>svg]:block [&>svg]:h-full [&>svg]:w-full"
-          style={{ width: iconSize, height: iconSize }}
-          dangerouslySetInnerHTML={{ __html: svgContent }}
-        />
-
-        {/* Tooltip */}
-        <span
-          className="absolute -bottom-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-[#142532] border border-white/10 px-2 py-0.5 text-xs text-[#F2F7FA] opacity-0 pointer-events-none transition-opacity duration-150 group-hover:opacity-100 z-10"
-          role="tooltip"
-          aria-hidden="true"
-        >
-          {name}
-          <span className="block text-center" style={{ color }}>
-            {t(`skills.levels.${level}`)}
-          </span>
-        </span>
-      </div>
-
-      {showLabel && (
-        <span className="text-xs text-[#A2B4BE] font-medium text-center leading-tight max-w-[60px] truncate">
-          {name}
-        </span>
-      )}
-    </div>
+    <span className="tech-icon" aria-hidden="true"
+      style={{ color, backgroundColor: bgColor, borderColor }}
+      dangerouslySetInnerHTML={{ __html: TECH_SVGS[icon] ?? TECH_SVGS.sql }}
+    />
   );
 }

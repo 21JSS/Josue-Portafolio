@@ -1,6 +1,6 @@
 # JOSS.DEV — Portafolio de Josué
 
-Portafolio personal de una sola página para presentar mi perfil como desarrollador Full Stack, proyectos, habilidades, trayectoria y datos de contacto. La interfaz está disponible en español e inglés y combina componentes React con una escena 3D ligera en el hero.
+Portafolio personal de una sola página para presentar mi perfil como desarrollador, mis proyectos, habilidades, trayectoria y datos de contacto. La interfaz está disponible en español e inglés.
 
 ## Tecnologías y lenguajes
 
@@ -8,21 +8,21 @@ Portafolio personal de una sola página para presentar mi perfil como desarrolla
 - **React 19**: interfaz construida con componentes reutilizables y hooks.
 - **Vite**: servidor local de desarrollo y empaquetado para producción.
 - **Tailwind CSS 4**: utilidades de estilo responsivas y tokens de color definidos en `src/index.css`.
-- **Three.js + React Three Fiber + Drei**: esfera, órbitas, halo, luces, estrellas y partículas del hero.
+- **Three.js** mueve el retrato y anima las capturas de los proyectos con una cámara en perspectiva y `CSS3DRenderer`.
 - **Motion**: entradas y transiciones al aparecer los elementos en pantalla.
 - **i18next + react-i18next**: textos traducibles en `src/i18n/locales/es.json` y `en.json`.
 - **Lucide React**: iconos de navegación, contacto, tecnologías y línea de tiempo.
 - **HTML y CSS**: estructura semántica, accesibilidad, animaciones CSS y diseño adaptable.
 
-El proyecto trata sobre todo de TypeScript, TSX (componentes React con TypeScript), CSS y JSON. No se agrega un backend: el formulario de contacto muestra el estado de interfaz, pero aún requiere conectarse a un servicio para enviar mensajes.
+El sitio funciona sin servidor de aplicaciones. La sección de contacto permite copiar la dirección de correo o abrir el cliente de correo del visitante.
 
 ## Qué contiene
 
-- **Hero** con presentación, llamadas a la acción, enlaces sociales, fotografía de perfil y fondo 3D interactivo.
-- **Proyectos** desde `src/data/projects.ts`, con tecnologías, descripción, características y enlaces opcionales.
-- **Sobre mí**, **habilidades**, **experiencia/educación**, **laboratorio** y **contacto** como secciones independientes.
-- **Navbar adaptable**, selector de idioma, soporte para movimiento reducido y estados de foco visibles.
-- **Tema visual oscuro** azul petróleo con acentos turquesa, cian y ámbar.
+- **Portada** con retrato de estudio, sombras interactivas y enlaces a GitHub, el CV y los proyectos.
+- **Proyectos** con galerías de capturas, zoom, tecnologías, funciones y enlaces a los repositorios públicos de GitHub.
+- **Sobre mí**, **habilidades**, **experiencia y educación** y **contacto** como secciones independientes.
+- **Navegación** con accesos directos por texto en escritorio e iconos en móvil, selector de idioma, soporte para movimiento reducido y estados de foco visibles.
+- **Tema visual oscuro** en gris carbón con detalles dorados.
 
 ## Estructura del código
 
@@ -32,11 +32,15 @@ src/
 ├── data/             Contenido tipado de proyectos, experiencia, habilidades y redes
 ├── i18n/             Configuración y traducciones español/inglés
 ├── sections/         Secciones principales de la página
-├── three/            Escena 3D del hero y sus objetos
+├── three/            Escena de las capturas de proyectos
+├── studio.css        Portada y navegación
+├── sections.css      Estilos de las demás secciones
 ├── App.tsx           Orden de las secciones y pie de página
 └── index.css         Tema, tokens, estilos base, utilidades y accesibilidad
 public/
-└── josue-profile.webp Fotografía recortada y optimizada para el hero
+├── projects/         Capturas de las aplicaciones y del simulador
+├── josue-profile.webp Fotografía original
+└── josue-studio.webp  Retrato de portada con fondo transparente
 ```
 
 ## Empezar en local
@@ -64,12 +68,13 @@ npm run lint
 ## Cómo personalizarlo
 
 - **Colores y tipografía**: cambia los tokens `--color-*` de `src/index.css`. Algunos componentes también tienen clases Tailwind con colores hexadecimales para que sus estados visuales coincidan.
-- **Proyectos**: agrega o edita entradas en `src/data/projects.ts` y sus textos en ambos archivos dentro de `src/i18n/locales/`.
+- Para **agregar capturas**, guarda las imágenes en `public/projects/`, incluye sus nombres en `screenshots` en `src/data/projects.ts` y añade las descripciones en el mismo orden en `projects.items.<id>.screens` de ambos archivos de idioma.
 - **Experiencia y estudios**: modifica `src/data/experience.ts`; los textos viven bajo `experience.items` en los archivos de idioma.
 - **Habilidades**: actualiza `src/data/skills.ts`.
 - **Redes**: edita `src/data/socialLinks.tsx`.
-- **Fotografía**: reemplaza `public/josue-profile.webp` por una imagen propia optimizada y conserva esa ruta, o cambia `photoUrl` en `src/sections/Hero.tsx`.
-- **Escena 3D**: empieza en `src/three/TechOrb.tsx`. `useFrame` anima objetos cada fotograma; `useMemo` conserva geometrías y datos de partículas entre renderizados. `src/three/Scene3D.tsx` monta el `<Canvas>` y provee un fallback cuando WebGL o el movimiento continuo no están disponibles.
+- Para cambiar el **retrato**, sustituye `public/josue-studio.webp` por una imagen cuadrada con fondo transparente. Si cambias la ruta, actualízala en `src/components/Portrait.tsx` y en la precarga de `index.html`.
+- Para editar el **título de la portada**, cambia `hero.role` en ambos archivos de idioma. La portada y el título de la pestaña usan el mismo texto.
+- Para ajustar el **movimiento**, revisa los valores de rotación de Three.js en `src/components/Portrait.tsx` y los desplazamientos de la sombra en `src/sections/Hero.tsx`.
 - **Secciones**: cada componente en `src/sections/` controla su estructura y comportamiento. `src/App.tsx` determina el orden de aparición.
 
 ## Ruta de aprendizaje recomendada
@@ -96,11 +101,15 @@ npm run lint
 
 ## Cambios visuales recientes
 
-- Se cambió la paleta verde por tonos azul petróleo y turquesa, con detalles cian y ámbar.
-- Se ordenó la línea de tiempo en columnas explícitas: tarjetas alternadas, iconos centrados y contenido alineado con cada lado; en pantallas pequeñas queda en una sola columna legible.
-- Se colocó la fotografía de perfil en el hero. El archivo WebP recorta el encuadre original a un cuadrado para que el rostro y el torso queden centrados en el marco circular.
-- Se amplió la escena Three.js con órbitas de colores y halo pulsante, manteniendo la escena decorativa detrás del retrato.
-- Se quitó del catálogo la ficha independiente “API REST con ASP.NET Core”; las referencias a la API que describen responsabilidades de la residencia se conservan.
+- La portada usa una versión de la foto retocada con IA para simular luz de estudio. El proyecto conserva el archivo original por separado.
+- El título «DEVELOPER» combina letras doradas y un contorno fino sobre el retrato en escritorio. En móvil se muestra en dorado sólido.
+- Cada tarjeta carga la escena de Three.js cuando se acerca a la pantalla. Con movimiento reducido se conserva la galería estática. Usa las flechas del teclado, los botones o un gesto horizontal para cambiar de imagen. Con el zoom activo puedes recorrer la captura ampliada.
+
+## Origen de las capturas
+
+- **Economize** usa dos capturas locales de la aplicación Android.
+- **MyCard** y **Masterphone** muestran las interfaces originales ejecutadas localmente con datos de ejemplo.
+- **Aurora / Artemis** usa tres escenas de la [documentación del simulador en GitHub](https://github.com/21JSS/Nasa-Space-Challenge-Design-Game/tree/SpaceSimulatorv1.3/Documentation/Visuals).
 
 ## Scripts disponibles
 

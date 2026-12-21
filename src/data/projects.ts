@@ -1,36 +1,44 @@
 export interface Project {
-  id: string;
-  key: string; // i18n key prefix
+  id: 'economize' | 'inventory' | 'masterphone' | 'launch' | 'imageRecognition';
   tech: string[];
-  demoUrl?: string;
   repoUrl?: string;
-  image?: string;
+  screenshots: string[];
   featured: boolean;
 }
 
 export const projects: Project[] = [
   {
-    id: 'inventory-system',
-    key: 'projects.items.inventory',
-    tech: ['React', 'TypeScript', 'ASP.NET Core', 'SQL Server', 'Tailwind CSS'],
-    repoUrl: '',
-    demoUrl: '',
+    id: 'economize',
+    screenshots: ['economize-sales.webp', 'economize-setup.webp'],
+    tech: ['Kotlin', 'Jetpack Compose', 'Room', 'Hilt'],
+    repoUrl: 'https://github.com/21JSS/Economize',
     featured: true,
   },
   {
-    id: 'image-recognition',
-    key: 'projects.items.imageRecognition',
+    id: 'inventory',
+    screenshots: ['mycard-inventory.jpg', 'mycard-login.jpg'],
+    tech: ['JavaScript', 'PHP', 'MySQL', 'Python', 'jsQR'],
+    repoUrl: 'https://github.com/21JSS/Inventario_MyCard',
+    featured: true,
+  },
+  {
+    id: 'masterphone',
+    screenshots: ['masterphone-catalog.jpg', 'masterphone-cart.jpg'],
+    tech: ['React', 'Node.js', 'Express', 'MySQL'],
+    repoUrl: 'https://github.com/21JSS/Masterphone',
+    featured: true,
+  },
+  {
+    id: 'launch',
+    screenshots: ['aurora-descent.webp', 'aurora-splash.webp', 'aurora-capsule.webp'],
+    tech: ['Unity', 'C#'],
+    repoUrl: 'https://github.com/21JSS/Nasa-Space-Challenge-Design-Game/tree/SpaceSimulatorv1.3',
+    featured: true,
+  },
+  {
+    id: 'imageRecognition',
+    screenshots: [],
     tech: ['Python', 'TensorFlow', 'OpenCV', 'Flask', 'NumPy'],
-    repoUrl: '',
-    demoUrl: '',
-    featured: true,
-  },
-  {
-    id: 'configurable-project',
-    key: 'projects.items.configurable',
-    tech: ['React', 'TypeScript', 'Node.js'],
-    repoUrl: '',
-    demoUrl: '',
     featured: false,
   },
 ];

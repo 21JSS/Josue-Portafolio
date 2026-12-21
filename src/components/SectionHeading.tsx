@@ -24,7 +24,7 @@ export function SectionHeading({ titleKey, subtitleKey, accent = true, centered 
           {t(subtitleKey)}
         </p>
       )}
-      <h2 className={`font-display text-3xl md:text-4xl font-bold ${accent ? 'text-[#F2F7FA]' : 'text-[#F2F7FA]'}`}>
+      <h2 id={titleKey.split('.')[0] + '-heading'} className={`font-display text-3xl md:text-4xl font-bold ${accent ? 'text-[#F2F7FA]' : 'text-[#F2F7FA]'}`}>
         {t(titleKey)}
         {accent && (
           <span className="text-[#62E6D2]">.</span>

@@ -1,170 +1,101 @@
-import { lazy, Suspense } from 'react';
-import { motion, type Variants } from 'motion/react';
+import type { PointerEvent } from 'react';
+import { motion, useReducedMotion, useSpring, useTransform } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { ArrowDown, ChevronRight } from 'lucide-react';
-import { Button } from '../components/Button';
-import { socialLinks } from '../data/socialLinks';
-import { SocialIcon } from '../components/SocialIcon';
-import { ProfilePhotoPlaceholder } from '../components/ProfilePhotoPlaceholder';
+import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react';
+import { Portrait } from '../components/Portrait';
+import { contactConfig, socialLinks } from '../data/socialLinks';
 
-const Scene3D = lazy(() =>
-  import('../three/Scene3D').then((m) => ({ default: m.Scene3D }))
-);
+const github = socialLinks.find(link => link.id === 'github');
+const spring = { stiffness: 65, damping: 18 };
 
-const stagger: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1 } },
-};
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
-};
+function CoverTitle({ outline = false }: { outline?: boolean }) {
+  const { t } = useTranslation();
+  const letters = (
+    <text x="-5" y="160" textLength="1001" lengthAdjust="spacingAndGlyphs">
+      {t('hero.role').toUpperCase()}
+    </text>
+  );
+  return (
+    <motion.div className={outline ? 'cover-type outline-type' : 'cover-type'}
+      initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: .7, ease: 'easeOut' }}>
+      <svg viewBox="0 0 1000 170" preserveAspectRatio="none">
+        <defs>
+          {outline ? (
+            <mask id="letter-edges">
+              <rect width="100%" height="100%" fill="white"/>
+              <g fill="black">{letters}</g>
+            </mask>
+          ) : (
+            <linearGradient id="foil">
+              <stop stopColor="#bca27b"/>
+              <stop offset=".49" stopColor="#e9cca1"/>
+              <stop offset="1" stopColor="#ffe1a7"/>
+            </linearGradient>
+          )}
+        </defs>
+        {letters}
+        {outline && <g mask="url(#letter-edges)" stroke="#ffe2ad" strokeWidth="3.6">{letters}</g>}
+      </svg>
+    </motion.div>
+  );
+}
 
 export function Hero() {
   const { t } = useTranslation();
+  const reduced = useReducedMotion();
+  const x = useSpring(0, spring);
+  const y = useSpring(0, spring);
+  const shadowX = useTransform(x, [-1, 1], [30, -30]);
+  const shadowY = useTransform(y, [-1, 1], [18, -18]);
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  };
+  function followPointer(event: PointerEvent<HTMLElement>) {
+    if (reduced || event.pointerType !== 'mouse') return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    x.set(2 * (event.clientX - bounds.left) / bounds.width - 1);
+    y.set(2 * (event.clientY - bounds.top) / bounds.height - 1);
+  }
+
+  function resetView() {
+    x.set(0);
+    y.set(0);
+  }
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-svh flex flex-col justify-center overflow-hidden grid-pattern"
-      aria-labelledby="hero-heading"
-    >
-      {/* Gradient blobs */}
-      <div
-        className="pointer-events-none absolute top-1/4 left-1/4 w-96 h-96 rounded-full opacity-10 blur-3xl"
-        style={{ background: 'radial-gradient(circle, #62E6D2 0%, transparent 70%)' }}
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full opacity-[0.05] blur-3xl"
-        style={{ background: 'radial-gradient(circle, #55B8D8 0%, transparent 70%)' }}
-        aria-hidden="true"
-      />
+    <section id="hero" className="hero" aria-labelledby="hero-heading"
+      onPointerMove={followPointer} onPointerLeave={resetView}>
+      <div className="cover">
+        <div className="backdrop" aria-hidden="true">
+          <CoverTitle/>
+          <motion.div className="window-shadow" style={{ x: shadowX, y: shadowY }}/>
+          <CoverTitle outline/>
+        </div>
 
-      <div className="page-shell relative z-10 pt-28 pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-16 items-center">
+        <Portrait x={x} y={y}/>
 
-          {/* Left: text content */}
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            animate="show"
-            className="flex min-w-0 flex-col gap-7 lg:gap-8"
-          >
-            {/* Availability badge */}
-            <motion.div variants={fadeUp}>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#62E6D2]/20 bg-[#62E6D2]/08 px-4 py-2">
-                <span className="w-2 h-2 rounded-full bg-[#62E6D2] animate-pulse-glow" aria-hidden="true" />
-                <span className="text-xs font-medium text-[#62E6D2] tracking-wide">
-                  {t('hero.available')}
-                </span>
-              </div>
-            </motion.div>
+        <div className="identity">
+          <h1 id="hero-heading">{t('hero.name')} <span className="sr-only"> — {t('hero.role')}</span></h1>
+          <p>{t('hero.degree')}</p>
+        </div>
+        <p className="availability">{t('hero.available')}</p>
 
-            {/* Role label */}
-            <motion.p variants={fadeUp} className="text-sm font-medium tracking-[0.2em] uppercase text-[#A2B4BE]">
-              {t('hero.role')}
-            </motion.p>
-
-            {/* Main heading */}
-            <motion.div variants={fadeUp}>
-              <h1 id="hero-heading" className="font-display font-bold leading-none">
-                <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-[#F2F7FA]">
-                  {t('hero.greeting')}{' '}
-                  <span className="text-[#62E6D2]">{t('hero.name')}</span>
-                </span>
-              </h1>
-              <p className="mt-4 text-xl sm:text-2xl md:text-3xl font-display font-medium text-[#A2B4BE] leading-snug">
-                {t('hero.tagline')}
-              </p>
-            </motion.div>
-
-            {/* Description */}
-            <motion.p variants={fadeUp} className="text-base text-[#A2B4BE] leading-relaxed max-w-md">
-              {t('hero.description')}
-            </motion.p>
-
-            {/* CTAs */}
-            <motion.div variants={fadeUp} className="hero-actions flex flex-wrap">
-              <Button
-                onClick={() => scrollTo('experience')}
-                variant="primary"
-                size="lg"
-                icon={<ChevronRight size={16} />}
-              >
-                {t('hero.cta_experience')}
-              </Button>
-              <Button
-                onClick={() => scrollTo('about')}
-                variant="secondary"
-                size="lg"
-              >
-                {t('hero.cta_about')}
-              </Button>
-            </motion.div>
-
-            {/* Social icons */}
-            <motion.div variants={fadeUp} className="flex items-center gap-3 pt-2">
-              {socialLinks.map((link) => (
-                <SocialIcon
-                  key={link.id}
-                  {...link}
-                  size="md"
-                  showTooltip={true}
-                />
-              ))}
-            </motion.div>
-          </motion.div>
-
-          {/* Right: photo + 3D scene */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.2, ease: 'easeOut' }}
-            className="flex min-w-0 items-center justify-center"
-          >
-            <div className="relative h-72 w-full max-w-xl sm:h-80 lg:h-[28rem]">
-              <Suspense fallback={
-                <div className="w-full h-full flex items-center justify-center">
-                  <div className="w-8 h-8 rounded-full border-2 border-[#62E6D2]/30 border-t-[#62E6D2] animate-spin" />
-                </div>
-              }>
-                <Scene3D />
-              </Suspense>
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <ProfilePhotoPlaceholder
-                  photoUrl="/josue-profile.webp"
-                  alt={t('hero.photoAlt')}
-                  size="xl"
-                  className="h-48 w-48 sm:h-56 sm:w-56 lg:h-64 lg:w-64"
-                />
-              </div>
-            </div>
-          </motion.div>
+        <div className="hero-links">
+          {github?.url && (
+            <a href={github.url} target="_blank" rel="noreferrer">
+              <github.Icon size={20}/> GitHub <ArrowUpRight size={14}/>
+            </a>
+          )}
+          {contactConfig.cvUrl && (
+            <a href={contactConfig.cvUrl} target="_blank" rel="noreferrer">
+              <FileText size={19}/> {t('contact.viewCv')} <ArrowUpRight size={14}/>
+            </a>
+          )}
+        </div>
+        <div className="hero-bottom">
+          <p>{t('hero.intro')}</p>
+          <a href="#projects" className="explore">{t('hero.work')}<ArrowDown size={19}/></a>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.5 }}
-        className="absolute bottom-3 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 sm:bottom-6"
-        aria-hidden="true"
-      >
-        <span className="text-xs text-[#718591] tracking-widest uppercase">{t('hero.scroll')}</span>
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}
-        >
-          <ArrowDown size={16} className="text-[#62E6D2]/50" />
-        </motion.div>
-      </motion.div>
     </section>
   );
 }

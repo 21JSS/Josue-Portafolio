@@ -5,58 +5,77 @@
     "skills": "Habilidades",
     "experience": "Experiencia",
     "contact": "Contacto",
-    "openMenu": "Abrir menú",
-    "closeMenu": "Cerrar menú"
+    "projects": "Proyectos",
+    "label": "Navegación principal"
   },
   "hero": {
     "available": "Disponible para proyectos",
-    "role": "Full Stack Developer",
-    "greeting": "Hola, soy",
-    "name": "Josué",
-    "tagline": "Construyo soluciones digitales que marcan la diferencia",
-    "description": "Ingeniero en Sistemas Computacionales apasionado por el desarrollo web moderno. Creo aplicaciones escalables, interfaces intuitivas y experiencias digitales de alto impacto.",
-    "cta_experience": "Ver experiencia",
-    "cta_about": "Sobre mí",
-    "scroll": "Desplázate para explorar",
-    "photoAlt": "Retrato de Josué con traje azul"
+    "role": "Developer",
+    "name": "Josué Reséndiz",
+    "degree": "Ingeniero en Sistemas Computacionales",
+    "photoAlt": "Retrato de Josué Reséndiz",
+    "intro": "Desarrollo aplicaciones web y móviles con React, .NET y Kotlin. También creo experiencias interactivas con Three.js y Unity.",
+    "work": "Ver proyectos"
   },
   "projects": {
-    "title": "Proyectos",
-    "subtitle": "Trabajo seleccionado",
-    "demo": "Ver demo",
+    "title": "Proyectos destacados",
+    "all": "Ver todos en GitHub",
     "code": "Ver código",
-    "noDemo": "Demo no disponible",
-    "noRepo": "Repositorio privado",
     "items": {
+      "economize": {
+        "title": "Economize",
+        "screens": ["Punto de venta con un producto en el carrito", "Configuración del negocio, plantilla y moneda"],
+        "description": "Creé un punto de venta para Android que permite cobrar, consultar el catálogo y cerrar la caja del día sin conexión a internet.",
+        "problem": "Cuando cambia el costo de un producto, la utilidad de las ventas anteriores debe mantenerse. Cada venta guarda los precios y costos del momento del cobro.",
+        "features": ["Carrito que se conserva entre pantallas", "Balance de caja e historial de ventas", "Exportación a CSV y respaldo local en JSON"]
+      },
       "inventory": {
-        "title": "Sistema de Inventario de Equipos",
-        "description": "Sistema web desarrollado durante residencia profesional en MyCard para gestionar y controlar el inventario de equipos tecnológicos de la empresa.",
-        "problem": "La empresa necesitaba digitalizar y centralizar el control de sus activos tecnológicos para mejorar la trazabilidad y reducir pérdidas.",
-        "features": "Registro de equipos, asignación por área, reportes, historial de movimientos, panel de administración"
+        "title": "Inventario MyCard",
+        "screens": ["Panel de inventario con equipos de ejemplo", "Acceso al inventario de MyCard"],
+        "description": "La versión pública de mi sistema de inventario para MyCard permite identificar equipos por QR y consultar quién registró cada cambio.",
+        "problem": "El equipo necesitaba identificar un dispositivo físico y consultar su historial sin buscar manualmente entre los registros.",
+        "features": ["Generación de etiquetas y lectura por cámara", "Búsqueda y filtros por estado", "Permisos por rol y bitácora de cambios"]
+      },
+      "masterphone": {
+        "title": "Masterphone",
+        "screens": ["Catálogo de celulares con precios de ejemplo", "Carrito de compras con un pedido de ejemplo"],
+        "description": "Construí una tienda de celulares con catálogo, carrito de compras y pedidos. Desde el panel de administración se pueden editar las fichas de producto.",
+        "problem": "La tienda y el panel de administración comparten el catálogo. Al confirmar la compra, el servidor calcula el total y registra los artículos de cada pedido.",
+        "features": ["Catálogo de celulares y precios", "Carrito asociado a cada usuario", "Alta y edición de productos"]
+      },
+      "launch": {
+        "title": "Aurora / Artemis",
+        "screens": ["Descenso de la cápsula con los paracaídas desplegados", "Amerizaje y registro de la misión", "Vista de la cápsula tras el amerizaje"],
+        "description": "Programé un simulador en Unity que permite preparar el lanzamiento de un cohete y guiar el regreso de la cápsula hasta el océano.",
+        "problem": "En cada etapa cambian los controles disponibles. La simulación coordina la separación de los módulos, el reingreso y la apertura de los paracaídas según las condiciones del vuelo.",
+        "features": ["Configuración del vehículo y del combustible", "Seguimiento de la altitud y la velocidad", "Descenso manual o automático y bitácora de la misión"]
       },
       "imageRecognition": {
-        "title": "Reconocimiento de Imágenes con ML",
-        "description": "Aplicación de aprendizaje automático para clasificación y reconocimiento de imágenes mediante redes neuronales convolucionales.",
+        "title": "Reconocimiento de imágenes",
+        "description": "Construí una aplicación que clasifica imágenes con redes neuronales convolucionales y permite evaluar la precisión del modelo.",
         "problem": "Explorar el potencial de la IA aplicada a la visión por computadora para resolver problemas de clasificación visual.",
-        "features": "Clasificación en tiempo real, entrenamiento personalizado, interfaz de carga de imágenes, métricas de precisión"
-      },
-      "configurable": {
-        "title": "Proyecto por definir",
-        "description": "Este espacio está reservado para un proyecto adicional. Personaliza el contenido en src/data/projects.ts.",
-        "problem": "Espacio configurable para tu próximo proyecto destacado.",
-        "features": "Características por definir"
+        "features": ["Clasificación en tiempo real", "Entrenamiento personalizado", "Carga de imágenes", "Métricas de precisión"]
       }
-    }
+    },
+    "details": "Ver detalles",
+    "open": "Ampliar capturas de {{title}}",
+    "zoom": "Acercar imagen",
+    "fit": "Ver imagen completa",
+    "previous": "Captura anterior",
+    "next": "Captura siguiente",
+    "close": "Cerrar galería",
+    "challenge": "El reto",
+    "functions": "Funcionalidades"
   },
   "about": {
     "title": "Sobre mí",
     "subtitle": "Perfil profesional",
-    "description": "Soy un Ingeniero en Sistemas Computacionales con enfoque en el desarrollo de software Full Stack. Me apasiona construir productos digitales que combinen una ingeniería sólida con una experiencia de usuario excepcional.",
+    "description": "Soy Josué, ingeniero en Sistemas Computacionales. En MyCard desarrollé una aplicación para saber dónde estaba cada equipo y consultar su historial de movimientos.",
     "focus": "Mi enfoque profesional",
-    "focusText": "Me especializo en el desarrollo de aplicaciones web modernas usando React en el frontend y ASP.NET Core o Node.js en el backend. Disfruto resolver problemas complejos y transformar ideas en soluciones funcionales.",
+    "focusText": "Trabajo con React y TypeScript en la interfaz, ASP.NET Core o Node.js en el servidor y SQL Server para los datos. En mis proyectos personales experimento con redes neuronales y escenas interactivas en Three.js.",
     "interests": "Intereses técnicos",
     "interestsList": [
-      "Desarrollo Full Stack",
+      "Desarrollo web",
       "Arquitectura de software",
       "Inteligencia artificial aplicada",
       "Experiencias 3D en la web",
@@ -65,7 +84,7 @@
     "education": "Formación académica",
     "educationText": "Ingeniería en Sistemas Computacionales",
     "objective": "Objetivo profesional",
-    "objectiveText": "Continuar creciendo como desarrollador Full Stack, contribuir a proyectos de alto impacto y eventualmente especializarme en arquitecturas de software escalables y experiencias web avanzadas."
+    "objectiveText": "Continuar creciendo como desarrollador, contribuir a proyectos de alto impacto y eventualmente especializarme en arquitecturas de software escalables y experiencias web avanzadas."
   },
   "skills": {
     "title": "Habilidades",
@@ -75,8 +94,10 @@
       "backend": "Backend",
       "database": "Bases de datos",
       "language": "Lenguajes",
-      "tools": "Herramientas"
+      "tools": "Herramientas",
+      "all": "Todas"
     },
+    "usedAt": "Usado en {{organization}}",
     "levels": {
       "learning": "Aprendiendo",
       "intermediate": "Intermedio",
@@ -90,7 +111,7 @@
     "present": "Presente",
     "items": {
       "residency": {
-        "title": "Residencia Profesional — Desarrollador Web",
+        "title": "Desarrollador web en residencia profesional",
         "description": "Desarrollo de sistema web de inventario de equipos para la empresa MyCard. Implementación de frontend con React y backend con ASP.NET Core, integrado con base de datos SQL Server.",
         "responsibilities": [
           "Diseño e implementación del sistema de inventario",
@@ -108,7 +129,8 @@
           "Proyecto de titulación orientado al desarrollo de software"
         ]
       }
-    }
+    },
+    "details": "Ver actividades"
   },
   "lab": {
     "title": "Laboratorio",
@@ -129,34 +151,20 @@
   "contact": {
     "title": "Contacto",
     "subtitle": "¿Tienes un proyecto en mente?",
-    "description": "Estoy disponible para colaborar en proyectos freelance, oportunidades laborales o simplemente charlar sobre tecnología.",
-    "form": {
-      "name": "Nombre",
-      "namePlaceholder": "Tu nombre",
-      "email": "Correo electrónico",
-      "emailPlaceholder": "tu@correo.com",
-      "message": "Mensaje",
-      "messagePlaceholder": "Cuéntame sobre tu proyecto...",
-      "submit": "Enviar mensaje",
-      "sending": "Enviando...",
-      "successTitle": "¡Mensaje recibido!",
-      "successText": "Gracias por escribirme. Te responderé lo antes posible.",
-      "errorTitle": "Error al enviar",
-      "errorText": "Hubo un problema al enviar el mensaje. Por favor, intenta de nuevo o contáctame directamente por correo.",
-      "pendingNote": "El formulario de contacto está pendiente de conectar con un servicio de envío.",
-      "nameRequired": "El nombre es requerido",
-      "emailRequired": "El correo electrónico es requerido",
-      "emailInvalid": "Por favor introduce un correo válido",
-      "messageRequired": "El mensaje es requerido",
-      "messageMin": "El mensaje debe tener al menos 10 caracteres"
-    },
+    "description": "Estoy disponible para proyectos freelance y oportunidades laborales. Cuéntame qué tienes en mente.",
     "orContact": "O contáctame directamente",
     "downloadCv": "Descargar CV",
-    "cvNotAvailable": "CV próximamente"
+    "cvNotAvailable": "CV próximamente",
+    "headline": "¿Hablamos",
+    "copy": "Copiar correo",
+    "copied": "Correo copiado",
+    "manual": "Selecciona la dirección para copiarla manualmente.",
+    "viewCv": "Ver CV"
   },
   "footer": {
     "rights": "Todos los derechos reservados",
-    "madeWith": "Hecho con React, TypeScript y Tailwind CSS"
+    "madeWith": "Hecho con React, TypeScript y Tailwind CSS",
+    "top": "Volver arriba"
   },
   "a11y": {
     "skipToContent": "Saltar al contenido",

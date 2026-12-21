@@ -1,169 +1,63 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Menu, X } from 'lucide-react';
-import { LanguageSwitcher } from './LanguageSwitcher';
+import { ArrowUpRight, BriefcaseBusiness, CodeXml, LayoutGrid, Mail, UserRound } from 'lucide-react';
 
-const NAV_LINKS = ['home', 'about', 'skills', 'experience', 'contact'] as const;
-
-const SECTION_IDS: Record<typeof NAV_LINKS[number], string> = {
-  home: 'hero',
-  about: 'about',
-  skills: 'skills',
-  experience: 'experience',
-  contact: 'contact',
-};
+const links = [
+  { id: 'projects', Icon: LayoutGrid },
+  { id: 'about', Icon: UserRound },
+  { id: 'skills', Icon: CodeXml },
+  { id: 'experience', Icon: BriefcaseBusiness },
+  { id: 'contact', Icon: Mail },
+];
+const sections = ['hero', ...links.map(link => link.id)];
 
 export function Navbar() {
-  const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
+  const { t, i18n } = useTranslation();
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState<string>('home');
+  const [active, setActive] = useState('hero');
+  const nextLanguage = i18n.language === 'es' ? 'en' : 'es';
 
-  // Scroll detection
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const elements = sections.map(id => document.getElementById(id)!);
+    function update() {
+      setScrolled(window.scrollY > 24);
+      const current = elements.filter(el => el.getBoundingClientRect().top <= window.innerHeight * .32);
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setActive(atEnd ? 'contact' : current.at(-1)?.id ?? 'hero');
+    }
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, []);
-
-  // Active section detection
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            const key = Object.keys(SECTION_IDS).find(
-              (k) => SECTION_IDS[k as typeof NAV_LINKS[number]] === id
-            );
-            if (key) setActive(key);
-          }
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    Object.values(SECTION_IDS).forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  const scrollTo = (sectionId: string) => {
-    const el = document.getElementById(sectionId);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-    setOpen(false);
-  };
 
   return (
-    <header
-      className={`fixed top-2 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-        ? 'bg-[#07111A]/90 backdrop-blur-md border-b border-[#62E6D2]/08 shadow-[0_1px_0_rgba(98,230,210,0.05)]'
-        : 'bg-transparent'
-        }`}
-      role="banner"
-    >
-      <a
-        href="#hero"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-5 focus:left-5 bg-[#62E6D2] text-[#07111A] px-4 py-2 rounded-full text-sm font-medium z-50"
-      >
-        {t('a11y.skipToContent')}
-      </a>
-
-      <nav
-        className="page-shell flex items-center justify-between py-4"
-        aria-label="Main navigation"
-      >
-        {/* Brand */}
-        <button
-          onClick={() => scrollTo('hero')}
-          className="font-display text-2xl font-bold tracking-tight text-[#F2F7FA] hover:text-[#62E6D2] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#62E6D2] rounded"
-          aria-label="JOSS.DEV — Go to top"
-        >
-          JOSS<span className="text-[#62E6D2] text-2xl" >.DEV</span>
-        </button>
-
-        {/* Desktop links */}
-        <ul className="main-nav-links hidden md:flex items-center" role="list">
-          {NAV_LINKS.map((key) => (
-            <li key={key}>
-              <button
-                onClick={() => scrollTo(SECTION_IDS[key])}
-                aria-current={active === key ? 'page' : undefined}
-                className={`main-nav-link relative rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#62E6D2] ${active === key
-                  ? 'text-[#62E6D2]'
-                  : 'text-[#A2B4BE] hover:text-[#F2F7FA]'
-                  }`}
-              >
-                <span className="relative z-10">{t(`nav.${key}`)}</span>
-                {active === key && (
-                  <motion.span
-                    layoutId="nav-indicator"
-                    className="absolute inset-0 z-0 rounded-full bg-[#62E6D2]/10 border border-[#62E{6D2]/20"
-                    transition={{ type: 'spring', stiffness: 400, damping: 35 }}
-                  />
-                )}
-              </button>
-            </li>
+    <header className={scrolled ? 'topbar scrolled' : 'topbar'}>
+      <a href="#main-content" className="sr-only focus:not-sr-only">{t('a11y.skipToContent')}</a>
+      <nav className="navigation" aria-label={t('nav.label')}>
+        <a className="brand" href="#hero" aria-label={t('nav.home')}>
+          Joss<span>.dev</span>
+        </a>
+        <div className="nav-links">
+          {links.map(({id, Icon}) => (
+            <a key={id} href={'#' + id} aria-label={t('nav.' + id)} title={t('nav.' + id)}
+              aria-current={active === id ? 'location' : undefined}>
+              <Icon className="nav-icon" size={18} aria-hidden="true"/>
+              <span>{t('nav.' + id)}</span>
+              {id === 'contact' && <ArrowUpRight className="nav-arrow" size={15} aria-hidden="true"/>}
+            </a>
           ))}
-        </ul>
-
-        {/* Right: Language + Mobile menu btn */}
-        <div className="flex items-center gap-3">
-          <LanguageSwitcher className="hidden md:flex" />
-
-          <button
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')}
-            aria-expanded={open}
-            className="flex md:hidden items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-white/05 text-[#A2B4BE] hover:text-[#F2F7FA] hover:border-[#62E6D2]/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#62E6D2]"
-          >
-            {open ? <X size={18} /> : <Menu size={18} />}
-          </button>
         </div>
+        <button className="language" onClick={() => i18n.changeLanguage(nextLanguage)}
+          aria-label={nextLanguage === 'en' ? 'Switch to English' : 'Cambiar a español'}>
+          <span lang="es" className={nextLanguage === 'en' ? 'selected' : ''}>ES</span>
+          <span aria-hidden="true">/</span>
+          <span lang="en" className={nextLanguage === 'es' ? 'selected' : ''}>EN</span>
+        </button>
       </nav>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="mobile-menu"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden border-t border-[#62E6D2]/08 bg-[#07111A]/95 backdrop-blur-md"
-          >
-            <ul className="flex flex-col px-4 py-4 gap-1" role="list">
-              {NAV_LINKS.map((key, i) => (
-                <motion.li
-                  key={key}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                >
-                  <button
-                    onClick={() => scrollTo(SECTION_IDS[key])}
-                    aria-current={active === key ? 'page' : undefined}
-                    className={`w-full text-left px-4 py-3 rounded-xl text-sm transition-all duration-150 ${active === key
-                      ? 'bg-[#62E6D2]/10 text-[#62E6D2] border border-[#62E6D2]/20'
-                      : 'text-[#A2B4BE] hover:text-[#F2F7FA] hover:bg-white/05'
-                      }`}
-                  >
-                    {t(`nav.${key}`)}
-                  </button>
-                </motion.li>
-              ))}
-            </ul>
-            <div className="px-8 pb-6">
-              <LanguageSwitcher />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
   );
 }

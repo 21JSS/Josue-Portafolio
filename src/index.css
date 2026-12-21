@@ -34,24 +34,23 @@
 html {
   scroll-behavior: smooth;
   scrollbar-width: thin;
-  scrollbar-color: #62E6D2 #0D1B27;
+  scrollbar-color: #a18b69 #191816;
 }
 
 html::-webkit-scrollbar {
   width: 6px;
 }
 html::-webkit-scrollbar-track {
-  background: #0D1B27;
+  background: #191816;
 }
 html::-webkit-scrollbar-thumb {
-  background: #62E6D2;
+  background: #a18b69;
   border-radius: 3px;
 }
 
 body {
   font-family: var(--font-body);
-  background-color: #07111A;
-  background-image: radial-gradient(ellipse at 50% -25%, rgba(98, 230, 210, 0.08), transparent 55%);
+  background-color: #191816;
   color: #F2F7FA;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -266,13 +265,6 @@ body {
   .page-shell {
     width: calc(100% - 2rem);
   }
-}
-
-/* ===========================
-   SCROLLBAR-OFFSET FOR ANCHORS
-   =========================== */
-section[id] {
-  scroll-margin-top: 80px;
 }
 
 /* ===========================

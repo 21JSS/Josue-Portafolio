@@ -1,64 +1,36 @@
+import { useState } from 'react';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { SectionHeading } from '../components/SectionHeading';
 import { TechIcon } from '../components/TechIcon';
 import { skills } from '../data/skills';
-import type { TechItem } from '../data/skills';
 
-type Category = TechItem['category'];
-const CATEGORY_ORDER: Category[] = ['frontend', 'backend', 'language', 'database', 'tools'];
+const categories = ['all', 'frontend', 'backend', 'language', 'database', 'tools'] as const;
 
 export function Skills() {
   const { t } = useTranslation();
-
-  const grouped = CATEGORY_ORDER.reduce<Record<Category, TechItem[]>>((acc, cat) => {
-    acc[cat] = skills.filter((s) => s.category === cat);
-    return acc;
-  }, {} as Record<Category, TechItem[]>);
-
+  const [selected, setSelected] = useState<typeof categories[number]>('all');
   return (
-    <section id="skills" className="section" aria-labelledby="skills-heading">
-      <div className="section-container">
-        <SectionHeading titleKey="skills.title" subtitleKey="skills.subtitle" />
-
-        <div className="flex flex-col gap-10">
-          {CATEGORY_ORDER.map((cat, catIndex) => {
-            const items = grouped[cat];
-            if (!items?.length) return null;
-
-            return (
-              <motion.div
-                key={cat}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: catIndex * 0.08 }}
-                viewport={{ once: true }}
-              >
-                <h3 className="text-xs font-medium tracking-[0.2em] uppercase text-[#62E6D2] mb-5">
-                  {t(`skills.categories.${cat}`)}
-                </h3>
-
-                <div className="flex flex-wrap gap-x-6 gap-y-7">
-                  {items.map((skill) => (
-                    <TechIcon
-                      key={skill.name}
-                      {...skill}
-                      size="md"
-                      showLabel
-                    />
-                  ))}
-                </div>
-
-                <div className="mt-5 h-px bg-gradient-to-r from-[#62E6D2]/10 to-transparent" />
-              </motion.div>
-            );
-          })}
-        </div>
-
-        <p className="mt-8 text-xs text-[#718591] text-center">
-          Pasa el cursor sobre cada icono para ver el nivel de dominio
-        </p>
+    <section id="skills" className="shell block-section" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">{t('skills.title')}<span>.</span></h2>
+      <div className="filters" role="group" aria-label={t('skills.subtitle')}>
+        {categories.map(category =>
+          <button key={category} aria-pressed={category === selected} onClick={() => setSelected(category)}>
+            {t('skills.categories.' + category)}
+          </button>)}
       </div>
+      <ul className="skill-grid">
+        {skills.filter(skill => selected === 'all' || skill.category === selected).map(skill => (
+          <motion.li layout="position" key={skill.name} initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .28 }}>
+            <TechIcon {...skill}/>
+            <div>
+              {skill.name}
+              <small>{skill.level ? t('skills.levels.' + skill.level) :
+                t('skills.usedAt', { organization: skill.organization })}</small>
+            </div>
+          </motion.li>
+        ))}
+      </ul>
     </section>
   );
 }
